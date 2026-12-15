@@ -1,0 +1,35 @@
+
+.center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.header{
+  text-align: center;
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 300;
+  color: rgb(204, 156, 228);
+  font-style: normal;
+
+}
+
+.field {
+  width: 500px;
+  height: 400px;
+position:relative;
+box-shadow: 0 -6px 0 0 #1e4f24,
+0 6px 0 0  #1e4f24,
+-6px 0 0 0 #1e4f24,
+6px 0 0 0 #1e4f24;
+}
+
+.bunny{
+  width:30px;
+    height: 30px;
+  position:absolute;
+  image-rendering:pixelated;
+  background-image: url("./assets/rabbit.png");
+  background-position: 0 0;
+
+}
