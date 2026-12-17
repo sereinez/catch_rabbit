@@ -1,12 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { incrementScore } from "../store/gameSlice";
-
-const phrases = ["Try better!", "Dumb shot!", "Lowskill!"];
+import { useGetPhrasesQuery } from "../store/phrasesApi";
 
 function Field() {
+  const { data: phrases = [] } = useGetPhrasesQuery();
   const [pos, setPos] = useState({ x: 200, y: 150 });
   const score = useSelector((state) => state.game.score);
+  useEffect(() => {
+    document.title = `Score: ${score}`;
+    const best = Number(window.localStorage.getItem("best")) || 0;
+    window.localStorage.setItem("best", score > best ? score : best);
+  }, [score]);
   const dispatch = useDispatch();
   const [message, setMessage] = useState("");
   function handleMove(e) {
@@ -25,6 +30,7 @@ function Field() {
     setMessage("");
   }
   function handleMiss() {
+    if (phrases.length === 0) return;
     const i = Math.floor(Math.random() * phrases.length);
     setMessage(phrases[i]);
   }

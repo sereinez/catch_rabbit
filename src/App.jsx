@@ -10,17 +10,21 @@ function App() {
         <div>
           <h1 className="header">Catch the rabbit</h1>
            </div>
-          <div><Link className="link" to="/stats">
+          
+<div>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/stats" element={<Stats />} />
+
+          </Routes>
+          
+          <div className ="nav" ><Link className="link" to="/stats">
             Stats
           </Link>
           <Link className="link" to="/">
             Game
           </Link>
-
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/stats" element={<Stats />} />
-          </Routes></div>
+</div></div>
       
 
       </section>
