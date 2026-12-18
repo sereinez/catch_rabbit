@@ -20,7 +20,7 @@ function Field() {
     const y = e.clientY - rect.top;
     const dx = x - (pos.x + 15);
     const dy = y - (pos.y + 15);
-    if (Math.hypot(dx, dy) < 10) {
+    if (Math.hypot(dx, dy) < 16) {
       setPos({ x: Math.random() * 470, y: Math.random() * 370 });
     }
   }
