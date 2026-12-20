@@ -17,3 +17,6 @@ Css, window with document and DOM used to design and structure everything you se
 DOM - getBoundingClientRect takes sizes of border document.title shows score.
 window - record saved in window.LocalStorage
 RTK.query - phrases loading from file phrases.json
+
+Follow the link
+https://catch-rabbit.vercel.app
